@@ -78,4 +78,4 @@ Import postman/assignment3.postman_collection.json into Postman and run the enti
 
 To run the same collection from the terminal, use `npx newman run postman/assignment3.postman_collection.json`.
 
-![Newman report for the Postman collection](docs/newman.png)
+![Postman Collection Runner showing 23 passed tests and zero failures](docs/postman-runner.png)
