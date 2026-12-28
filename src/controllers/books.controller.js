@@ -3,6 +3,8 @@ const books = require('../models/books.model');
 
 const reviews = require('../models/reviews.model');
 
+const library = require('../services/openLibrary.service');
+
 function info(req, res) {
   res.json({
     data: {
@@ -18,6 +20,7 @@ function info(req, res) {
         'PUT /api/books/:id',
         'PATCH /api/books/:id',
         'DELETE /api/books/:id',
+        'GET /api/books/:id/details',
         'GET /api/books/:id/reviews',
         'POST /api/books/:id/reviews',
         'DELETE /api/books/:id/reviews/:reviewId'
@@ -65,4 +68,21 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { info, list, find, create, update, remove };
+async function details(req, res) {
+  const book = await books.find(req.params.id);
+  if (!book) return recordNotFound(res);
+
+  const result = await library.details(book);
+  if (result.status === 200) return res.json({ data: result.data });
+
+  const messages = {
+    404: 'No matching book in Open Library',
+    502: 'Open Library is unavailable',
+    504: 'Open Library timed out'
+  };
+  res.status(result.status).json({
+    error: { status: result.status, message: messages[result.status] }
+  });
+}
+
+module.exports = { details, info, list, find, create, update, remove };

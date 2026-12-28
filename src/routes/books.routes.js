@@ -22,4 +22,8 @@ router.route('/:id')
 
 router.use('/:id/reviews', require('./reviews.routes'));
 
+router.route('/:id/details')
+  .all(allowMethods('GET'))
+  .get(controller.details);
+
 module.exports = router;
