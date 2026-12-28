@@ -20,4 +20,6 @@ router.route('/:id')
   .patch(validate(books.validate, true), controller.update)
   .delete(controller.remove);
 
+router.use('/:id/reviews', require('./reviews.routes'));
+
 module.exports = router;

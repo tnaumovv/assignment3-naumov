@@ -1,6 +1,8 @@
 // JavaScript | Books API | Node.js 22+ | Express 5
 const books = require('../models/books.model');
 
+const reviews = require('../models/reviews.model');
+
 function info(req, res) {
   res.json({
     data: {
@@ -15,7 +17,10 @@ function info(req, res) {
         'GET /api/books/:id',
         'PUT /api/books/:id',
         'PATCH /api/books/:id',
-        'DELETE /api/books/:id'
+        'DELETE /api/books/:id',
+        'GET /api/books/:id/reviews',
+        'POST /api/books/:id/reviews',
+        'DELETE /api/books/:id/reviews/:reviewId'
       ]
     }
   });
@@ -37,6 +42,7 @@ async function find(req, res) {
   const book = await books.find(req.params.id);
   if (!book) return recordNotFound(res);
 
+  book.reviews = await reviews.list(book.id);
   res.json({ data: book });
 }
 
