@@ -1,3 +1,4 @@
+// JavaScript | Books API | Node.js 22+ | Express 5
 const { Pool } = require('pg');
 
 const pool = new Pool({
